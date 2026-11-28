@@ -1,0 +1,68 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Player profile and match statistics for Exploding Kittens players.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth UID of the player.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Player display name shown on the game table.",
+          "minLength": 1,
+          "maxLength": 20
+        },
+        "avatarId": {
+          "type": "number",
+          "description": "Selected cat avatar index (0-9)."
+        },
+        "gamesPlayed": {
+          "type": "number",
+          "description": "Total matches completed."
+        },
+        "wins": {
+          "type": "number",
+          "description": "Total matches won."
+        },
+        "defusesUsed": {
+          "type": "number",
+          "description": "Total Exploding Kittens defused."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-update timestamp."
+        }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "avatarId",
+        "gamesPlayed",
+        "wins",
+        "defusesUsed",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": {
+        "$ref": "#/entities/UserProfile"
+      },
+      "description": "Owner-only player profile and match statistics."
+    }
+  }
+}
